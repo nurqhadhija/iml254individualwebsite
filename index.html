@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --brown: #482414;
+    --dark: #2B1A13;
+    --medium: #70452D;
+    --gold: #EBCB8B;
+    --cream: #f5eadb;
+}
+
+body {
+    padding-top: 78px;
+    font-family: Georgia, serif;
+    color: var(--brown);
+    background: var(--cream);
+    overflow-x: hidden;
+}
+
+/* =====================================
+   LONG CINEMATIC LOADING INTRO
+===================================== */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, #654027 0%, #2B1A13 55%, #160d09 100%);
+    color: var(--gold);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    overflow: hidden;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: rgba(235,203,139,0.12);
+    border-radius: 50%;
+    filter: blur(75px);
+    animation: glowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        transform: scale(0.65);
+        opacity: 0.3;
+    }
+    to {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* Floating stars */
+.loader-star {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.7;
+    animation: starFloat 4s ease-in-out infinite;
+}
+
+.star1 { top: 15%; left: 18%; font-size: 25px; }
+.star2 { top: 27%; right: 20%; font-size: 18px; animation-delay: 1s; }
+.star3 { bottom: 22%; left: 23%; font-size: 22px; animation-delay: 2s; }
+.star4 { bottom: 15%; right: 19%; font-size: 27px; animation-delay: 0.5s; }
+.star5 { top: 50%; left: 8%; font-size: 16px; animation-delay: 1.5s; }
+.star6 { top: 55%; right: 9%; font-size: 20px; animation-delay: 2.5s; }
+
+@keyframes starFloat {
+    0%,100% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-22px) rotate(45deg) scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* Loading circle */
+.loader-circle {
+    position: relative;
+    width: 155px;
+    height: 155px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+    animation: circleAppear 1.5s ease both;
+}
+
+@keyframes circleAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.4) rotate(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.loader-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-top: 3px solid var(--gold);
+    border-right: 2px solid rgba(235,203,139,0.4);
+    border-radius: 50%;
+    animation: rotateRing 3s linear infinite;
+    box-shadow: 0 0 15px rgba(235,203,139,0.15);
+}
+
+.loader-ring.second {
+    inset: 12px;
+    border-top: 2px solid rgba(235,203,139,0.5);
+    border-bottom: 2px solid var(--gold);
+    animation: rotateRing 4s linear infinite reverse;
+}
+
+.loader-ring.third {
+    inset: 25px;
+    border: 1px dashed rgba(235,203,139,0.6);
+    animation: rotateRing 12s linear infinite;
+}
+
+@keyframes rotateRing {
+    to { transform: rotate(360deg); }
+}
+
+.loader-orbit {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px var(--gold);
+}
+
+.loader-initials {
+    font-size: 43px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(235,203,139,0.7);
+    animation: initialsPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes initialsPulse {
+    from { transform: scale(0.9); opacity: 0.7; }
+    to { transform: scale(1.08); opacity: 1; }
+}
+
+/* Welcome text */
+.loader-heading {
+    font-size: 35px;
+    letter-spacing: 7px;
+    text-align: center;
+    margin-bottom: 12px;
+    animation: textReveal 1.8s ease both;
+}
+
+.loader-subheading {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #d5b77d;
+    text-align: center;
+    animation: textReveal 2.5s ease both;
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+        letter-spacing: 13px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loader-message {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(235,203,139,0.75);
+    margin-top: 22px;
+    animation: messageFade 2s ease-in-out infinite alternate;
+}
+
+@keyframes messageFade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* Loading progress */
+.loader-progress {
+    width: 210px;
+    height: 3px;
+    background: rgba(235,203,139,0.2);
+    border-radius: 10px;
+    margin-top: 28px;
+    overflow: hidden;
+}
+
+.loader-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    transition: width 0.08s linear;
+}
+
+.loader-percent {
+    margin-top: 13px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #d5b77d;
+}
+
+/* =====================================
+   BACKGROUND
+===================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background: url("images/background.jpeg") center/cover no-repeat;
+    filter: blur(5px);
+    z-index: -2;
+    transform: scale(1.04);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(245,234,219,0.52);
+    z-index: -1;
+}
+
+/* NAVIGATION BAR - MATCHED WITH FAMILY PAGE */
+.navbar {
+    background: #482414;
+    padding: 18px 12px;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 75px;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+.navbar a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 7px 0;
+    transition: color .3s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #EBCB8B;
+    transition: width .35s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #EBCB8B;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+/* BACK TO TOP - SAME AS FAMILY PAGE */
+.navbar a.top-nav {
+    border: 1px solid #d6b77a88;
+    border-radius: 30px;
+    padding: 9px 13px;
+    margin-left: 8px;
+    color: #EBCB8B;
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+.navbar a.top-nav::after {
+    display: none;
+}
+
+.navbar a.top-nav:hover {
+    background: #EBCB8B;
+    color: #482414;
+    box-shadow: 0 0 18px #ebcb8b66;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   FLOATING SYMBOLS
+===================================== */
+
+.sparkle {
+    position: fixed;
+    color: #B58A4A;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: -1;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+.sparkle-one { top: 20%; left: 8%; }
+.sparkle-two { top: 45%; right: 9%; animation-delay: 1s; }
+.sparkle-three { bottom: 15%; left: 15%; animation-delay: 2s; }
+
+@keyframes sparkle {
+    0%,100% {
+        opacity: 0.2;
+        transform: scale(0.8) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(25deg);
+    }
+}
+
+/* =====================================
+   CONTENT SECTIONS
+===================================== */
+
+.container {
+    position: relative;
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 40px 35px;
+    background: rgba(255,255,255,0.87);
+    border: 1px solid rgba(214,183,122,0.5);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(72,36,20,0.13);
+    text-align: center;
+    overflow: hidden;
+    animation: fadeIn 1s ease both;
+}
+
+.container::before {
+    content: "✧";
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #D6B77A;
+    font-size: 23px;
+    opacity: 0.7;
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #D6B77A, transparent);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: var(--brown);
+    line-height: 1.3;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: var(--medium);
+    letter-spacing: 1px;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.gold-divider {
+    width: 75px;
+    height: 2px;
+    background: var(--gold);
+    margin: 18px auto;
+    border-radius: 5px;
+}
+
+/* =====================================
+   PROFILE PICTURE ANIMATION
+===================================== */
+
+.profile-frame {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: profileFloat 4s ease-in-out infinite;
+}
+
+@keyframes profileFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Rotating outer gold frame */
+.profile-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-top: 2px solid #B58A4A;
+    border-bottom: 2px solid #D6B77A;
+    border-radius: 50%;
+    animation: profileRotate 8s linear infinite;
+}
+
+/* Second rotating frame */
+.profile-frame::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed rgba(181,138,74,0.8);
+    border-radius: 50%;
+    animation: profileRotate 15s linear infinite reverse;
+}
+
+@keyframes profileRotate {
+    to { transform: rotate(360deg); }
+}
+
+/* Profile image */
+.profile-picture {
+    position: relative;
+    width: 205px;
+    height: 205px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 6px solid var(--gold);
+    box-shadow:
+        0 0 0 5px rgba(214,183,122,0.15),
+        0 0 20px rgba(181,138,74,0.45),
+        0 8px 25px rgba(72,36,20,0.25);
+    transition: 0.6s ease;
+    animation: imageGlow 3s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+@keyframes imageGlow {
+    from {
+        box-shadow:
+            0 0 0 5px rgba(214,183,122,0.1),
+            0 0 15px rgba(181,138,74,0.3),
+            0 8px 25px rgba(72,36,20,0.2);
+    }
+    to {
+        box-shadow:
+            0 0 0 8px rgba(214,183,122,0.2),
+            0 0 35px rgba(181,138,74,0.65),
+            0 12px 30px rgba(72,36,20,0.3);
+    }
+}
+
+.profile-frame:hover .profile-picture {
+    transform: scale(1.07);
+}
+
+/* Tiny stars around profile */
+.profile-star {
+    position: absolute;
+    color: #B58A4A;
+    font-size: 22px;
+    z-index: 3;
+    animation: profileStar 2.5s ease-in-out infinite;
+}
+
+.profile-star.one {
+    top: 25px;
+    right: 15px;
+}
+
+.profile-star.two {
+    bottom: 25px;
+    left: 12px;
+    animation-delay: 1s;
+}
+
+.profile-star.three {
+    top: 48%;
+    left: -15px;
+    font-size: 15px;
+    animation-delay: 0.5s;
+}
+
+@keyframes profileStar {
+    0%,100% {
+        opacity: 0.3;
+        transform: scale(0.7) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.4) rotate(45deg);
+    }
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.explore {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 30px;
+    background: var(--brown);
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--brown);
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.35s ease;
+    box-shadow: 0 5px 15px rgba(72,36,20,0.15);
+}
+
+.explore:hover {
+    background: var(--gold);
+    color: var(--brown);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(72,36,20,0.2);
+}
+
+/* =====================================
+   CONTINUOUS PHOTO SLIDESHOW
+===================================== */
+
+.photo-slider {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    overflow: hidden;
+    position: relative;
+    padding: 18px 0;
+}
+
+.photo-slider::before,
+.photo-slider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 55px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.photo-slider::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,0.95), transparent);
+}
+
+.photo-slider::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,0.95), transparent);
+}
+
+.photo-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    animation: slidePhotos 28s linear infinite;
+}
+
+.photo-slider:hover .photo-track {
+    animation-play-state: paused;
+}
+
+.photo-track img {
+    width: 180px;
+    height: 145px;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+    border-radius: 13px;
+    box-shadow: 0 6px 18px rgba(72,36,20,0.2);
+    transition: 0.4s ease;
+}
+
+.photo-track img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(72,36,20,0.3);
+}
+
+@keyframes slidePhotos {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* =====================================
+   MUSIC PLAYER
+===================================== */
+
+.music {
+    max-width: 470px;
+    margin: 25px auto;
+    padding: 28px;
+    background: linear-gradient(145deg, #fffaf1, #f0dfc7);
+    border: 1px solid #D6B77A;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(72,36,20,0.12);
+}
+
+.music h3 {
+    margin-bottom: 15px;
+    color: var(--brown);
+    letter-spacing: 2px;
+}
+
+.music #songTitle {
+    color: var(--medium);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.music select {
+    padding: 12px;
+    border: 1px solid #B58A4A;
+    border-radius: 8px;
+    width: 100%;
+    font-family: Georgia, serif;
+    color: var(--brown);
+    background: white;
+    outline: none;
+}
+
+.music audio {
+    width: 100%;
+    margin: 18px 0;
+}
+
+.music button {
+    background: var(--brown);
+    color: var(--gold);
+    border: 1px solid var(--brown);
+    padding: 11px 15px;
+    margin: 5px 2px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: 0.3s;
+}
+
+.music button:hover {
+    background: var(--gold);
+    color: var(--brown);
+    transform: translateY(-3px);
+}
+
+#audioStatus {
+    font-size: 12px;
+    margin-top: 15px;
+    color: var(--medium);
+}
+
+/* =====================================
+   NEXT PAGE BUTTON
+===================================== */
+
+.next-page {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--brown);
+    color: var(--gold);
+    padding: 13px 21px;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    z-index: 999;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.next-page:hover {
+    background: var(--gold);
+    color: var(--brown);
+    transform: translateY(-4px);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.copyright {
+    background: var(--dark);
+    color: var(--gold);
+    text-align: left;
+    padding: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    border-top: 1px solid rgba(235,203,139,0.3);
+}
+
+.copyright a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.copyright a:hover {
+    color: white;
+    padding-left: 4px;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 105px;
+    }
+
+    .navbar {
+        min-height: 95px;
+        padding: 12px 8px;
+        gap: 5px 15px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+    }
+
+    .navbar a.top-nav {
+        padding: 7px 10px;
+        margin-left: 0;
+    }
+
+    .container {
+        width: 92%;
+        padding: 28px 16px;
+        margin: 22px auto;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .profile-frame {
+        width: 210px;
+        height: 210px;
+    }
+
+    .profile-picture {
+        width: 175px;
+        height: 175px;
+    }
+
+    .photo-track {
+        gap: 12px;
+        animation-duration: 22s;
+    }
+
+    .photo-track img {
+        width: 135px;
+        height: 110px;
+    }
+
+    .next-page {
+        bottom: 12px;
+        right: 12px;
+        font-size: 12px;
+    }
+
+    .loader-heading {
+        font-size: 25px;
+        letter-spacing: 4px;
+    }
+
+    .loader-subheading {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .loader-circle {
+        width: 125px;
+        height: 125px;
+    }
+
+    .loader-initials {
+        font-size: 35px;
+    }
+
+    .copyright {
+        padding: 25px 18px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- LOADING INTRO -->
+<div id="loader">
+
+    <div class="loader-glow"></div>
+
+    <div class="loader-star star1">✧</div>
+    <div class="loader-star star2">♡</div>
+    <div class="loader-star star3">✦</div>
+    <div class="loader-star star4">୨୧</div>
+    <div class="loader-star star5">☆</div>
+    <div class="loader-star star6">⋆</div>
+
+    <div class="loader-circle">
+        <div class="loader-ring">
+            <div class="loader-orbit"></div>
+        </div>
+        <div class="loader-ring second"></div>
+        <div class="loader-ring third"></div>
+        <div class="loader-initials">NQ</div>
+    </div>
+
+    <div class="loader-heading">WELCOME</div>
+    <div class="loader-subheading">MY LITTLE WORLD</div>
+
+    <div class="loader-message">A LITTLE SPACE, A LOT OF MEMORIES ♡</div>
+
+    <div class="loader-progress">
+        <div class="loader-progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="loader-percent" id="progressText">0%</div>
+
+</div>
+
+<!-- BACKGROUND -->
+<div class="background"></div>
+<div class="overlay"></div>
+
+<!-- DECORATIVE SYMBOLS -->
+<div class="sparkle sparkle-one">✧</div>
+<div class="sparkle sparkle-two">♡</div>
+<div class="sparkle sparkle-three">✦</div>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="active">HOME</a>
+    <a href="myself.html">ABOUT ME</a>
+    <a href="family.html">MY FAMILY</a>
+    <a href="friends.html">FRIENDS</a>
+    <a href="memories.html">MEMORIES</a>
+    <a href="interest.html">INTEREST</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contactme.html">CONTACT ME</a>
+    <a href="#top" class="top-nav">↑ BACK TO TOP</a>
+</nav>
+
+<!-- WELCOME SECTION -->
+<div class="container">
+
+    <h1>Welcome to My Personal Website</h1>
+    <h2>A Little World of My Own ♡</h2>
+
+    <div class="gold-divider"></div>
+
+    <div class="profile-frame">
+
+        <span class="profile-star one">✧</span>
+        <span class="profile-star two">✦</span>
+        <span class="profile-star three">☆</span>
+
+        <img
+            src="images/myphoto.jpeg"
+            alt="My Profile Picture"
+            class="profile-picture"
+        >
+
+    </div>
+
+    <p>
+        Hello and welcome to my personal website! This is a little space
+        where I share my life, memories, interests and the people who
+        make my journey meaningful. Feel free to explore and get to know
+        more about me through the different pages.
+    </p>
+
+    <a href="myself.html" class="explore">Explore More →</a>
+
+</div>
+
+<!-- ABOUT WEBSITE -->
+<div class="container">
+
+    <h2>ABOUT MY WEBSITE</h2>
+    <div class="gold-divider"></div>
+
+    <p>
+        This website is a collection of little things that represent who I am.
+        From my personal background and family to my friendships, hobbies
+        and favourite memories, every section tells a small part of my story.
+        I created this website to keep meaningful moments in one place
+        and share a glimpse of my little world.
+    </p>
+
+</div>
+
+<!-- SLIDING PHOTO GALLERY -->
+<div class="container">
+
+    <h2>MY LITTLE PHOTO COLLECTION ♡</h2>
+    <div class="gold-divider"></div>
+
+    <p>
+        A collection of special moments and memories that I would
+        love to keep forever.
+    </p>
+
+    <div class="photo-slider">
+        <div class="photo-track">
+
+            <!-- FIRST SET -->
+            <img src="images/photo1.jpeg" alt="Memory 1">
+            <img src="images/photo2.jpeg" alt="Memory 2">
+            <img src="images/photo3.jpeg" alt="Memory 3">
+            <img src="images/family1.jpeg" alt="Family Memory">
+            <img src="images/family2.jpeg" alt="Family Memory">
+            <img src="images/diploma-friends.jpeg" alt="Friends Memory">
+
+            <!-- DUPLICATE SET FOR CONTINUOUS SLIDING -->
+            <img src="images/photo1.jpeg" alt="Memory 1">
+            <img src="images/photo2.jpeg" alt="Memory 2">
+            <img src="images/photo3.jpeg" alt="Memory 3">
+            <img src="images/family1.jpeg" alt="Family Memory">
+            <img src="images/family2.jpeg" alt="Family Memory">
+            <img src="images/diploma-friends.jpeg" alt="Friends Memory">
+
+        </div>
+    </div>
+
+    <a href="gallery.html" class="explore">View Full Gallery →</a>
+
+</div>
+
+<!-- MUSIC PLAYER -->
+<div class="container">
+
+    <h2>MY FAVOURITE MUSIC ♫</h2>
+    <div class="gold-divider"></div>
+
+    <p>A little music to make your visit special.</p>
+
+    <div class="music">
+
+        <h3>♫ NOW PLAYING ♫</h3>
+
+        <p id="songTitle">Song 1</p>
+
+        <select id="playlist">
+            <option value="0">Why - Bazzi</option>
+            <option value="1">Still With You - Jungkook</option>
+            <option value="2">Beauty and a Beat - Justin Bieber</option>
+            <option value="3">Woman's Glow - Khepri Luna</option>
+        </select>
+
+        <audio id="myMusic" controls preload="metadata"></audio>
+
+        <button type="button" onclick="previousSong()">|◀ Previous</button>
+        <button type="button" onclick="playMusic()" id="musicButton">♫ Play</button>
+        <button type="button" onclick="nextSong()">Next ▶|</button>
+
+        <p id="audioStatus">Choose a song and press Play ♡</p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="copyright">
+
+    <p>
+        © 2026 Nur Qhadhija | Personal Website.
+        All Rights Reserved.
+    </p>
+    <p>Made with ♡</p>
+    <a href="https://www.instagram.com/qhar_d?cnvx=MWZlYzQ0aHc0N2htMg=="
+       target="_blank">
+        Instagram : @qhar_d
+    </a>
+    <br>
+    <a href="https://www.tiktok.com/@qhr_d?_r=1&_t=ZS-9Bdh5o3beza"
+       target="_blank">
+        TikTok : @qhr_d
+    </a>
+
+</div>
+
+<a href="myself.html" class="next-page">Next Page →</a>
+
+<script>
+
+/* =====================================
+   LOADING INTRO - ABOUT 4 SECONDS
+===================================== */
+
+var progress = 0;
+var progressBar = document.getElementById("progressBar");
+var progressText = document.getElementById("progressText");
+var loader = document.getElementById("loader");
+
+var loadingInterval = setInterval(function() {
+
+    progress += 1;
+
+    if (progress >= 100) {
+        progress = 100;
+        clearInterval(loadingInterval);
+
+        progressBar.style.width = "100%";
+        progressText.textContent = "100%";
+
+        setTimeout(function() {
+            loader.classList.add("hide");
+        }, 700);
+
+    } else {
+        progressBar.style.width = progress + "%";
+        progressText.textContent = progress + "%";
+    }
+
+}, 35);
+
+/* Keep intro visible for a little longer, even if page loads quickly */
+window.addEventListener("load", function() {
+
+    if (progress < 100) {
+        clearInterval(loadingInterval);
+        progress = 100;
+
+        progressBar.style.width = "100%";
+        progressText.textContent = "100%";
+
+        setTimeout(function() {
+            loader.classList.add("hide");
+        }, 1200);
+    }
+
+});
+
+/* =====================================
+   MUSIC PLAYLIST
+===================================== */
+
+var songs = [
+    { title: "Song 1", file: "audio/song1.mp3" },
+    { title: "Song 2", file: "audio/song2.mp3" },
+    { title: "Song 3", file: "audio/song3.mp3" },
+    { title: "Song 4", file: "audio/song4.mp3" }
+];
+
+var currentSong = 0;
+
+var music = document.getElementById("myMusic");
+var songTitle = document.getElementById("songTitle");
+var playlist = document.getElementById("playlist");
+var musicButton = document.getElementById("musicButton");
+var audioStatus = document.getElementById("audioStatus");
+
+function loadSong(index) {
+    currentSong = index;
+    music.src = songs[currentSong].file;
+    songTitle.textContent = songs[currentSong].title;
+    playlist.value = currentSong;
+    music.load();
+}
+
+function playMusic() {
+
+    if (!music.src) {
+        loadSong(currentSong);
+    }
+
+    if (music.paused) {
+
+        music.play().then(function() {
+            musicButton.textContent = "Ⅱ Pause";
+            audioStatus.textContent = "Enjoy your music ♡";
+        }).catch(function() {
+            audioStatus.textContent =
+                "Unable to play. Please check your audio file.";
+        });
+
+    } else {
+
+        music.pause();
+        musicButton.textContent = "♫ Play";
+        audioStatus.textContent = "Music paused.";
+
+    }
+}
+
+function nextSong() {
+    currentSong = (currentSong + 1) % songs.length;
+    loadSong(currentSong);
+    playMusic();
+}
+
+function previousSong() {
+    currentSong = (currentSong - 1 + songs.length) % songs.length;
+    loadSong(currentSong);
+    playMusic();
+}
+
+playlist.addEventListener("change", function() {
+    loadSong(Number(this.value));
+    playMusic();
+});
+
+music.addEventListener("play", function() {
+    musicButton.textContent = "Ⅱ Pause";
+});
+
+music.addEventListener("pause", function() {
+    musicButton.textContent = "♫ Play";
+});
+
+music.addEventListener("ended", function() {
+    nextSong();
+});
+
+music.addEventListener("error", function() {
+    audioStatus.textContent =
+        "Audio file not found. Please check the filename and folder.";
+});
+
+loadSong(0);
+
+</script>
+
+</body>
+</html>

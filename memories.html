@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Memories | Nur Qhadhija</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-top: 85px;
+    font-family: Georgia, serif;
+    color: #2B1A13;
+    background: #2B1A13;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background: url("images/background.jpeg") center/cover no-repeat;
+    filter: blur(5px);
+    z-index: -2;
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(43, 26, 19, 0.68);
+}
+
+/* NAVIGATION BAR */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 19px 12px;
+    text-align: center;
+    background: #482414;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 5px 9px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a:not(.top-nav)::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #EBCB8B;
+    left: 0;
+    bottom: -7px;
+    transition: 0.3s;
+}
+
+nav a:not(.top-nav):hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+nav a:hover,
+nav a.active {
+    color: #EBCB8B;
+}
+
+/* BACK TO TOP NAVIGATION BUTTON */
+nav a.top-nav {
+    border: 1px solid #d6b77a88;
+    border-radius: 30px;
+    padding: 9px 13px;
+    margin-left: 8px;
+    color: #EBCB8B;
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+nav a.top-nav::after {
+    display: none;
+}
+
+nav a.top-nav:hover {
+    background: #EBCB8B;
+    color: #482414;
+    box-shadow: 0 0 18px #ebcb8b66;
+    transform: translateY(-3px);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 85px 20px 55px;
+    color: #FFFAF3;
+    animation: fadeIn 1.5s ease;
+}
+
+.hero .small-title {
+    color: #EBCB8B;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #F5EADB;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* INTRODUCTION */
+.intro {
+    max-width: 850px;
+    margin: 0 auto 65px;
+    padding: 35px;
+    background: rgba(255,250,243,0.93);
+    border: 1px solid #D6B77A;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 1.9;
+}
+
+.intro h2 {
+    color: #70452D;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+
+.intro p {
+    font-size: 14px;
+}
+
+/* SECTION TITLE */
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #EBCB8B;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #F5EADB;
+    letter-spacing: 1px;
+}
+
+/* MEMORIES GRID */
+.memories-section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 25px 75px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* MEMORY CARD */
+.memory-card {
+    background: #FFFAF3;
+    padding: 13px 13px 22px;
+    border: 1px solid #D6B77A;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: 0.4s;
+    animation: memoryReveal 0.9s ease both;
+    overflow: hidden;
+}
+
+.memory-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.memory-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.memory-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.memory-card:nth-child(4) {
+    animation-delay: 0.55s;
+}
+
+.memory-card:nth-child(5) {
+    animation-delay: 0.7s;
+}
+
+.memory-card:nth-child(6) {
+    animation-delay: 0.85s;
+}
+
+.memory-card:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.memory-card:nth-child(odd) {
+    transform: rotate(-1.5deg);
+}
+
+.memory-card:hover {
+    transform: translateY(-12px) rotate(0deg) scale(1.03);
+    box-shadow: 0 15px 35px rgba(214,183,122,0.35);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #D6B77A;
+    transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.memory-card:hover img {
+    transform: scale(1.07);
+    filter: brightness(1.08);
+}
+
+.memory-card h3 {
+    text-align: center;
+    color: #482414;
+    font-size: 19px;
+    margin: 18px 5px 10px;
+    transition: color 0.3s ease;
+}
+
+.memory-card:hover h3 {
+    color: #A17B4C;
+}
+
+.memory-card p {
+    text-align: center;
+    color: #70452D;
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 0 8px;
+}
+
+.memory-date {
+    display: block;
+    text-align: center;
+    color: #A17B4C;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+/* MEMORY ANIMATION */
+@keyframes memoryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* QUOTE SECTION */
+.quote-section {
+    max-width: 850px;
+    margin: 0 auto 75px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(255,250,243,0.94);
+    border: 1px solid #D6B77A;
+    border-radius: 15px;
+}
+
+.quote-section h2 {
+    color: #70452D;
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.quote-section p {
+    color: #482414;
+    line-height: 2;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* CLOSING */
+.closing {
+    text-align: center;
+    padding: 0 20px 70px;
+    color: #FFFAF3;
+}
+
+.closing h2 {
+    color: #EBCB8B;
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.closing p {
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* PAGE NAVIGATION */
+.page-navigation {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.page-btn {
+    display: inline-block;
+    width: 210px;
+    min-height: 54px;
+    padding: 14px 22px;
+    background: #482414;
+    color: #EBCB8B;
+    border: 1px solid #D6B77A;
+    border-radius: 40px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    animation: float 3s ease-in-out infinite;
+}
+
+.page-btn:hover {
+    background: #EBCB8B;
+    color: #482414;
+    transform: translateY(-5px);
+}
+
+/* FOOTER */
+footer {
+    background: #2B1A13;
+    color: #EBCB8B;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 13px;
+    line-height: 2;
+    border-top: 1px solid #D6B77A;
+}
+
+footer a {
+    color: #EBCB8B;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav a {
+        margin: 5px 7px;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding-top: 125px;
+    }
+
+    nav {
+        padding: 10px 5px;
+    }
+
+    nav a {
+        font-size: 10px;
+        margin: 6px;
+    }
+
+    nav a.top-nav {
+        padding: 7px 10px;
+    }
+}
+
+@media (max-width: 550px) {
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .memory-card:nth-child(even),
+    .memory-card:nth-child(odd) {
+        transform: none;
+    }
+
+    .page-navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .page-btn {
+        width: 210px;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<div class="background"></div>
+
+<!-- NAVIGATION BAR -->
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="myself.html">ABOUT ME</a>
+    <a href="family.html">MY FAMILY</a>
+    <a href="friends.html">FRIENDS</a>
+    <a href="memories.html" class="active">MEMORIES</a>
+    <a href="interest.html">INTEREST</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contactme.html">CONTACT ME</a>
+    <a href="#top" class="top-nav">↑ BACK TO TOP</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <p class="small-title">A COLLECTION OF LITTLE MOMENTS</p>
+
+    <h1>MEMORIES OF ME ♡</h1>
+
+    <p>
+        Every picture tells a story, and every memory holds
+        a little piece of who I am.
+    </p>
+</header>
+
+<!-- INTRODUCTION -->
+<section class="intro">
+    <h2>MY LITTLE MEMORY LANE</h2>
+
+    <p>
+        Life is made up of little moments that become beautiful
+        memories. From spending time with my family and friends
+        to enjoying simple days, every experience has its own
+        meaning to me.
+    </p>
+
+    <p style="margin-top:15px;">
+        This page is a collection of some moments I would love
+        to keep forever. They may seem ordinary to others, but
+        each one is special in its own way.
+    </p>
+</section>
+
+<!-- MEMORIES -->
+<section class="memories-section">
+
+    <div class="section-heading">
+        <h2>THE MOMENTS I CHERISH</h2>
+        <p>A LITTLE THROWBACK TO MY FAVOURITE DAYS</p>
+    </div>
+
+    <div class="memory-grid">
+
+        <div class="memory-card">
+            <img src="images/memory1.jpeg" alt="My first medal at age eight">
+            <h3>My FIRST Medal at 8!</h3>
+            <p>
+                Won my FIRST Medal at 8! I've never wanted to come
+                home so fast to show it to my mum!
+            </p>
+            <span class="memory-date">A CHILDHOOD ACHIEVEMENT</span>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory2.jpeg" alt="My last day at work">
+            <h3>Last Day at Work.. :(</h3>
+            <p>
+                All my co-workers are so nice to me that makes
+                leaving so hard. Definitely a workplace I'll remember!
+            </p>
+            <span class="memory-date">SWEET GOODBYES</span>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory3.jpeg" alt="Being in charge of a university programme">
+            <h3>University Programme!</h3>
+            <p>
+                Got to be one of the incharge of programs in our
+                University! Swarmed by the bubble hehe ;p
+            </p>
+            <span class="memory-date">UNIVERSITY EXPERIENCE</span>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory4.jpeg" alt="First place in faculty MLBB esports">
+            <h3>FIRST Place in E-Sport!</h3>
+            <p>
+                FIRST place in category E-Sport MLBB for OUR
+                FAKULTY! Alhamdulillah. What an achievement!
+            </p>
+            <span class="memory-date">A MOMENT OF VICTORY</span>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory5.jpeg" alt="Hiking at Gunung Jerai">
+            <h3>Hiking at Gunung Jerai</h3>
+            <p>
+                An unforgettable hiking adventure at Gunung Jerai!
+                Enjoying the beautiful views and making memories along the way.
+            </p>
+            <span class="memory-date">ADVENTURE & NATURE</span>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory6.jpeg" alt="A colourful personal memory">
+            <h3>100% Colours, 0% Regrets!</h3>
+            <p>
+                100% colours, 0% regrets! A little splash of colour,
+                a little bit of fun and a memory worth keeping!
+            </p>
+            <span class="memory-date">COLOURFUL MOMENTS</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+    <h2>MY LITTLE REMINDER</h2>
+
+    <p>
+        "We do not remember days, we remember moments."
+    </p>
+
+    <p style="margin-top:20px;">
+        Every chapter of life has something beautiful to offer.
+        I hope I continue creating memories that I will be happy
+        to look back on someday.
+    </p>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+    <h2>MORE MEMORIES TO COME ♡</h2>
+
+    <p>
+        These are just a few pieces of my story.
+        There are still so many places to explore,
+        experiences to enjoy and memories waiting to be made.
+    </p>
+
+    <p style="margin-top:12px;">
+        Thank you for taking a little walk down my memory lane.
+    </p>
+</section>
+
+<!-- PREVIOUS AND NEXT PAGE -->
+<div class="page-navigation">
+    <a href="friends.html" class="page-btn">← Previous Page</a>
+    <a href="interest.html" class="page-btn">Next Page →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Nur Qhadhija | Personal Website. All Rights Reserved.</p>
+    <p>Made with ♡</p>
+    <p>
+        Instagram:
+        <a href="https://www.instagram.com/qhar_d/" target="_blank">@qhar_d</a>
+        &nbsp; | &nbsp;
+        TikTok:
+        <a href="https://www.tiktok.com/@qhr_d" target="_blank">@qhr_d</a>
+    </p>
+</footer>
+
+</body>
+</html>

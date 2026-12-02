@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | Nur Qhadhija</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --brown: #482414;
+    --dark-brown: #2B1A13;
+    --medium-brown: #70452D;
+    --gold: #EBCB8B;
+    --border: #D6B77A;
+    --cream: #FFFAF3;
+    --text: #594437;
+}
+
+body {
+    padding-top: 78px;
+    font-family: Georgia, serif;
+    color: var(--dark-brown);
+    background: #f5eadb;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background: url("images/background.jpeg") center/cover no-repeat;
+    filter: blur(5px);
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(248,239,227,.55);
+    z-index: -1;
+}
+
+/* SPARKLES */
+.sparkles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sparkles span {
+    position: absolute;
+    color: var(--gold);
+    font-size: 22px;
+    text-shadow: 0 0 12px rgba(235,203,139,.9);
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkles span:nth-child(1) { top: 15%; left: 8%; }
+.sparkles span:nth-child(2) { top: 28%; right: 8%; animation-delay: .5s; }
+.sparkles span:nth-child(3) { top: 55%; left: 5%; animation-delay: 1s; }
+.sparkles span:nth-child(4) { top: 75%; right: 10%; animation-delay: 1.5s; }
+.sparkles span:nth-child(5) { top: 88%; left: 45%; animation-delay: .7s; }
+.sparkles span:nth-child(6) { top: 12%; right: 30%; animation-delay: 1.2s; }
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.7) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(20deg);
+    }
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    background: #482414;
+    padding: 18px 12px;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 75px;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+.navbar a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 7px 0;
+    transition: color .3s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #EBCB8B;
+    transition: width .35s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #EBCB8B;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+/* BACK TO TOP - NAVIGATION ONLY */
+.navbar a.top-nav {
+    border: 1px solid #d6b77a88;
+    border-radius: 30px;
+    padding: 9px 13px;
+    margin-left: 8px;
+    color: #EBCB8B;
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+.navbar a.top-nav::after {
+    display: none;
+}
+
+.navbar a.top-nav:hover {
+    background: #EBCB8B;
+    color: #482414;
+    box-shadow: 0 0 18px #ebcb8b66;
+    transform: translateY(-3px);
+}
+
+/* MAIN CONTAINER */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+/* PAGE TITLE */
+.page-title {
+    text-align: center;
+    color: var(--brown);
+    background: rgba(255,250,243,.97);
+    padding: 42px 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    letter-spacing: 5px;
+    font-size: 36px;
+    font-weight: normal;
+    box-shadow: 0 10px 30px rgba(72,36,20,.13);
+    animation: fadeUp 1s ease both;
+}
+
+.page-title::after {
+    content: "✧  A LITTLE WORLD OF MY OWN  ✧";
+    display: block;
+    margin-top: 15px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--medium-brown);
+}
+
+/* SLIDESHOW */
+.slideshow {
+    position: relative;
+    margin-top: 30px;
+    padding: 35px 20px;
+    text-align: center;
+    background: rgba(255,250,243,.97);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(72,36,20,.13);
+    overflow: hidden;
+}
+
+.slideshow h2,
+.video-section h2 {
+    color: var(--brown);
+    font-size: 21px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.slideshow-subtitle {
+    margin-top: 10px;
+    color: var(--medium-brown);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.photo-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 28px auto 0;
+}
+
+.photo-frame {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    padding: 8px;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(72,36,20,.2);
+    overflow: hidden;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .35s ease, transform .7s ease;
+}
+
+.photo-frame:hover img {
+    transform: scale(1.05);
+}
+
+.photo-frame img.changing {
+    opacity: 0;
+    transform: scale(1.06);
+}
+
+.slide-button {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: var(--brown);
+    color: var(--gold);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .35s ease;
+}
+
+.slide-button:hover {
+    background: var(--gold);
+    color: var(--brown);
+    transform: scale(1.12);
+}
+
+#photoNumber {
+    margin-top: 20px;
+    color: var(--medium-brown);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.slide-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #c8b49b;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.slide-dots button.active {
+    width: 24px;
+    border-radius: 10px;
+    background: var(--brown);
+}
+
+/* VIDEO SECTION */
+.video-section {
+    position: relative;
+    z-index: 1;
+    margin-top: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(255,250,243,.97);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(72,36,20,.13);
+    overflow: hidden;
+}
+
+.video-section h2 {
+    margin-bottom: 12px;
+}
+
+.video-subtitle {
+    color: var(--medium-brown);
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.video-frame {
+    position: relative;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(72,36,20,.2);
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.video-frame:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(72,36,20,.25);
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    max-height: 470px;
+    background: #1d130f;
+    object-fit: contain;
+}
+
+.video-caption {
+    max-width: 700px;
+    margin: 22px auto 0;
+    padding: 18px 20px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.9;
+    font-style: italic;
+}
+
+/* CONTENT SECTIONS */
+.section {
+    position: relative;
+    z-index: 1;
+    margin-top: 30px;
+    padding: 38px;
+    background: rgba(255,250,243,.97);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--medium-brown);
+    box-shadow: 0 8px 20px rgba(72,36,20,.1);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px rgba(72,36,20,.15);
+}
+
+.section h2 {
+    color: var(--brown);
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+}
+
+.section p {
+    color: var(--text);
+    line-height: 2;
+    text-align: justify;
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.section p:last-child {
+    margin-bottom: 0;
+}
+
+/* EDUCATION TABLE */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 22px;
+}
+
+table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: var(--brown);
+    color: var(--gold);
+    padding: 17px 14px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+td {
+    border: 1px solid var(--border);
+    padding: 16px;
+    text-align: center;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+tr:nth-child(even) {
+    background: #F8EFE3;
+}
+
+tbody tr {
+    transition: background .3s ease;
+}
+
+tbody tr:hover {
+    background: #efe0c9;
+}
+
+/* PREVIOUS AND NEXT BUTTONS */
+.page-navigation {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 55px auto 70px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.page-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 210px;
+    min-height: 54px;
+    padding: 14px 22px;
+    background: var(--brown);
+    color: var(--gold);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    text-decoration: none;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(72,36,20,.18);
+    animation: buttonFloat 3s ease-in-out infinite;
+    transition: background .35s ease, color .35s ease,
+                box-shadow .35s ease, border-color .35s ease;
+}
+
+.page-button:nth-child(2) {
+    animation-delay: .5s;
+}
+
+.page-button:hover {
+    background: var(--gold);
+    color: var(--brown);
+    border-color: var(--brown);
+    box-shadow: 0 0 12px rgba(235,203,139,.65),
+                0 9px 24px rgba(72,36,20,.25);
+}
+
+.previous-arrow,
+.next-arrow {
+    display: inline-block;
+    font-size: 19px;
+    line-height: 1;
+    transition: transform .35s ease;
+}
+
+.previous-arrow {
+    animation: arrowLeft 1.5s ease-in-out infinite;
+}
+
+.next-arrow {
+    animation: arrowRight 1.5s ease-in-out infinite;
+}
+
+.page-button:hover .previous-arrow {
+    transform: translateX(-7px);
+    animation: none;
+}
+
+.page-button:hover .next-arrow {
+    transform: translateX(7px);
+    animation: none;
+}
+
+@keyframes buttonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes arrowLeft {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-5px); }
+}
+
+@keyframes arrowRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+/* FOOTER */
+.copyright {
+    position: relative;
+    z-index: 1;
+    background: var(--dark-brown);
+    color: var(--gold);
+    text-align: left;
+    padding: 30px 20px;
+    font-size: 13px;
+    line-height: 1.8;
+    letter-spacing: .5px;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 15px;
+}
+
+.copyright a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.copyright a:hover {
+    color: white;
+}
+
+/* ENTRANCE ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 700px) {
+    body {
+        padding-top: 105px;
+    }
+
+    .navbar {
+        min-height: 95px;
+        padding: 12px 8px;
+        gap: 5px 15px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+    }
+
+    .navbar a.top-nav {
+        padding: 7px 10px;
+        margin-left: 0;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 12px;
+    }
+
+    .page-title {
+        padding: 28px 12px;
+        font-size: 25px;
+        letter-spacing: 3px;
+    }
+
+    .page-title::after {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .slideshow,
+    .video-section {
+        padding: 25px 12px;
+    }
+
+    .slideshow h2,
+    .video-section h2 {
+        font-size: 17px;
+    }
+
+    .photo-area {
+        gap: 8px;
+    }
+
+    .photo-frame {
+        width: min(65vw, 300px);
+        height: min(65vw, 300px);
+        padding: 6px;
+    }
+
+    .slide-button {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 23px 19px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    .section p {
+        font-size: 14px;
+    }
+
+    .video-frame {
+        padding: 6px;
+    }
+
+    .video-frame video {
+        max-height: 350px;
+    }
+
+    .page-navigation {
+        gap: 15px;
+        margin: 40px auto 55px;
+    }
+
+    .page-button {
+        width: 50%;
+        min-width: 0;
+        min-height: 48px;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .page-navigation {
+        gap: 12px;
+    }
+
+    .page-button {
+        width: 50%;
+        font-size: 11px;
+        gap: 7px;
+        padding: 12px 5px;
+    }
+
+    .photo-frame {
+        width: 62vw;
+        height: 62vw;
+    }
+
+    .slide-button {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* ACCESSIBILITY */
+.page-button:focus-visible,
+.navbar a:focus-visible,
+.slide-button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<div class="background"></div>
+<div class="background-overlay"></div>
+
+<!-- DECORATIVE SPARKLES -->
+<div class="sparkles" aria-hidden="true">
+    <span>✧</span>
+    <span>♡</span>
+    <span>✦</span>
+    <span>୨୧</span>
+    <span>☆</span>
+    <span>⋆</span>
+</div>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar" aria-label="Main navigation">
+    <a href="index.html">HOME</a>
+    <a href="myself.html" class="active">ABOUT ME</a>
+    <a href="family.html">MY FAMILY</a>
+    <a href="friends.html">FRIENDS</a>
+    <a href="memories.html">MEMORIES</a>
+    <a href="interest.html">INTEREST</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contactme.html">CONTACT ME</a>
+    <a href="#top" class="top-nav">↑ BACK TO TOP</a>
+</nav>
+
+<main class="container">
+
+    <!-- PAGE TITLE -->
+    <h1 class="page-title">ME, MYSELF AND I ♡</h1>
+
+    <!-- PHOTO SLIDESHOW -->
+    <section class="slideshow reveal">
+        <h2>MY LITTLE PHOTO COLLECTION</h2>
+
+        <p class="slideshow-subtitle">
+            A few little moments captured in time ♡
+        </p>
+
+        <div class="photo-area">
+            <button class="slide-button"
+                    type="button"
+                    onclick="previousPhoto()"
+                    aria-label="Previous photo">❮</button>
+
+            <div class="photo-frame">
+                <img id="myPhoto"
+                     src="images/photo4.jpeg"
+                     alt="Photo from my collection">
+            </div>
+
+            <button class="slide-button"
+                    type="button"
+                    onclick="nextPhoto()"
+                    aria-label="Next photo">❯</button>
+        </div>
+
+        <p id="photoNumber" aria-live="polite">Photo 1 of 3</p>
+
+        <div class="slide-dots" id="slideDots">
+            <button class="active" onclick="goToPhoto(0)"
+                    aria-label="Photo 1"></button>
+            <button onclick="goToPhoto(1)"
+                    aria-label="Photo 2"></button>
+            <button onclick="goToPhoto(2)"
+                    aria-label="Photo 3"></button>
+        </div>
+    </section>
+
+    <!-- PERSONAL VIDEO -->
+    <section class="video-section reveal">
+        <h2>A LITTLE VIDEO OF ME ♡</h2>
+
+        <p class="video-subtitle">
+            Beyond the pictures, here is a little glimpse of me and my world.
+            <br>
+            Some moments are even better when captured in motion.
+        </p>
+
+        <div class="video-frame">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/F4-H5T4xGJI?si=qsSbWLDBqQJbNmHv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <p class="video-caption">
+            "Every little moment tells a story. This is one small part of mine."
+        </p>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section class="section reveal">
+        <h2>About Me ₊ ⊹</h2>
+
+        <p>
+            Hello! My name is Nur Qhadhija. I am currently a student at
+            Universiti Teknologi MARA (UiTM) Kedah. I am someone who enjoys
+            collecting memories, appreciating little moments and spending
+            time with the people I love.
+        </p>
+
+        <p>
+            I believe that every experience, whether big or small, plays an
+            important part in shaping who I am today. I enjoy discovering
+            new things, trying different activities and making the most of
+            the opportunities that come my way.
+        </p>
+
+        <p>
+            This website is a little collection of my life, my interests
+            and the things that make me happy. It is a place where I can
+            share my memories, experiences and a little piece of who I am.
+        </p>
+    </section>
+
+    <!-- MY DREAM -->
+    <section class="section reveal">
+        <h2>My Dream ࣪ ִֶָ☾</h2>
+
+        <p>
+            One of my biggest dreams is to become a successful person and
+            make my parents proud. I hope to build a stable and happy future
+            while achieving the goals I have always dreamed of.
+        </p>
+
+        <p>
+            I also dream of travelling to beautiful places, exploring
+            different cultures and creating unforgettable memories with
+            the people I love. I want to experience more of the world and
+            discover things beyond my comfort zone.
+        </p>
+
+        <p>
+            Most importantly, I want to live a meaningful life filled with
+            happiness, love and success while continuously becoming a
+            better version of myself. I know that every small step I take
+            today brings me closer to the future I wish to create.
+        </p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section reveal">
+        <h2>Education 🎓</h2>
+
+        <p>
+            My educational journey has helped me gain knowledge, experience
+            and valuable memories. Each stage has taught me something
+            different and contributed to the person I am today.
+            Here is a little overview of my education.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Level</th>
+                        <th>School / Institution</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Primary School</td>
+                        <td>Sekolah Kebangsaan Bukit Pinang, Kedah</td>
+                    </tr>
+
+                    <tr>
+                        <td>High School</td>
+                        <td>Sekolah Menengah Kebangsaan Kepala Batas, Kedah</td>
+                    </tr>
+
+                    <tr>
+                        <td>Diploma</td>
+                        <td>Universiti Teknologi MARA (UiTM) Kedah</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<!-- PREVIOUS AND NEXT BUTTONS -->
+<div class="page-navigation">
+    <a href="index.html" class="page-button">
+        <span class="previous-arrow">←</span>
+        Previous Page
+    </a>
+
+    <a href="family.html" class="page-button">
+        Next Page
+        <span class="next-arrow">→</span>
+    </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="copyright">
+    <p>© 2026 Nur Qhadhija | Personal Website. All Rights Reserved.</p>
+    <p>Made with ♡</p>
+
+    <div class="footer-socials">
+        <a href="https://www.instagram.com/qhar_d?cnvx=MWZlYzQ0aHc0N2htMg=="
+           target="_blank" rel="noopener noreferrer">
+            Instagram : @qhar_d
+        </a>
+<br>
+        <a href="https://www.tiktok.com/@qhr_d?_r=1&_t=ZS-9Bdh5o3beza"
+           target="_blank" rel="noopener noreferrer">
+            TikTok : @qhr_d
+        </a>
+    </div>
+</footer>
+
+<script>
+/* PHOTO SLIDESHOW */
+const photos = [
+    "images/photo4.jpeg",
+    "images/photo5.jpeg",
+    "images/photo6.jpeg"
+];
+
+let currentPhoto = 0;
+let slideshowTimer;
+
+const photoImage = document.getElementById("myPhoto");
+const photoNumber = document.getElementById("photoNumber");
+const dots = document.querySelectorAll("#slideDots button");
+const slideshow = document.querySelector(".slideshow");
+
+let slideshowPaused = false;
+
+/* PRELOAD PHOTOS */
+photos.forEach(function(photo) {
+    const image = new Image();
+    image.src = photo;
+});
+
+/* DISPLAY PHOTO */
+function showPhoto() {
+    photoImage.classList.add("changing");
+
+    setTimeout(function() {
+        photoImage.onload = function() {
+            photoImage.classList.remove("changing");
+        };
+
+        photoImage.onerror = function() {
+            photoImage.classList.remove("changing");
+            photoNumber.textContent = "Please check the photo filename.";
+        };
+
+        photoImage.src = photos[currentPhoto];
+
+        photoNumber.textContent =
+            "Photo " + (currentPhoto + 1) + " of " + photos.length;
+
+        dots.forEach(function(dot, index) {
+            dot.classList.toggle("active", index === currentPhoto);
+        });
+
+    }, 250);
+}
+
+/* NEXT PHOTO */
+function nextPhoto() {
+    currentPhoto = (currentPhoto + 1) % photos.length;
+    showPhoto();
+    restartSlideshow();
+}
+
+/* PREVIOUS PHOTO */
+function previousPhoto() {
+    currentPhoto =
+        (currentPhoto - 1 + photos.length) % photos.length;
+
+    showPhoto();
+    restartSlideshow();
+}
+
+/* SELECT PHOTO */
+function goToPhoto(index) {
+    currentPhoto = index;
+    showPhoto();
+    restartSlideshow();
+}
+
+/* AUTOMATIC SLIDESHOW */
+function startSlideshow() {
+    clearInterval(slideshowTimer);
+
+    if (slideshowPaused || document.hidden) return;
+
+    slideshowTimer = setInterval(function() {
+        currentPhoto = (currentPhoto + 1) % photos.length;
+        showPhoto();
+    }, 4000);
+}
+
+function restartSlideshow() {
+    startSlideshow();
+}
+
+/* PAUSE WHEN HOVERING */
+slideshow.addEventListener("mouseenter", function() {
+    slideshowPaused = true;
+    clearInterval(slideshowTimer);
+});
+
+slideshow.addEventListener("mouseleave", function() {
+    slideshowPaused = false;
+    startSlideshow();
+});
+
+/* PAUSE WHEN TAB IS HIDDEN */
+document.addEventListener("visibilitychange", function() {
+    if (document.hidden) {
+        clearInterval(slideshowTimer);
+    } else {
+        startSlideshow();
+    }
+});
+
+startSlideshow();
+
+/* SCROLL REVEAL ANIMATION */
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(function(element) {
+        observer.observe(element);
+    });
+} else {
+    revealElements.forEach(function(element) {
+        element.classList.add("visible");
+    });
+}
+</script>
+
+</body>
+</html>

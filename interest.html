@@ -1,0 +1,1028 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Interests | Nur Qhadhija</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    color: #2B1A13;
+    background: #f5eadb;
+    padding-top: 85px;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background-image: url("images/background.jpeg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px);
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(245,234,219,0.45);
+    z-index: -1;
+}
+
+/* DECORATION */
+.sparkles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sparkles span {
+    position: absolute;
+    color: #B58A50;
+    font-size: 24px;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+.sparkles span:nth-child(1) {
+    top: 15%;
+    left: 8%;
+}
+
+.sparkles span:nth-child(2) {
+    top: 35%;
+    right: 8%;
+    animation-delay: 0.5s;
+}
+
+.sparkles span:nth-child(3) {
+    top: 60%;
+    left: 12%;
+    animation-delay: 1s;
+}
+
+.sparkles span:nth-child(4) {
+    top: 80%;
+    right: 12%;
+    animation-delay: 1.5s;
+}
+
+.sparkles span:nth-child(5) {
+    top: 48%;
+    left: 50%;
+    animation-delay: 0.8s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    background: #482414;
+    padding: 19px 12px;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 5px 9px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.navbar a:not(.top-nav)::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #EBCB8B;
+    left: 0;
+    bottom: -7px;
+    transition: 0.3s;
+}
+
+.navbar a:not(.top-nav):hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #EBCB8B;
+}
+
+/* BACK TO TOP NAVIGATION BUTTON */
+.navbar a.top-nav {
+    border: 1px solid #d6b77a88;
+    border-radius: 30px;
+    padding: 9px 13px;
+    margin-left: 8px;
+    color: #EBCB8B;
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+.navbar a.top-nav::after {
+    display: none;
+}
+
+.navbar a.top-nav:hover {
+    background: #EBCB8B;
+    color: #482414;
+    box-shadow: 0 0 18px #ebcb8b66;
+    transform: translateY(-3px);
+}
+
+/* MAIN CONTAINER */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 25px;
+}
+
+/* HERO */
+.hero {
+    background: rgba(255,255,255,0.90);
+    text-align: center;
+    padding: 75px 25px;
+    border-radius: 15px;
+    border: 1px solid #D6B77A;
+    box-shadow: 0 8px 25px rgba(72,36,20,0.12);
+    animation: fadeIn 1.5s ease;
+}
+
+.hero h1 {
+    color: #482414;
+    font-size: 48px;
+    letter-spacing: 5px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #70452D;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+}
+
+.decoration {
+    color: #B58A50;
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+/* INTRODUCTION */
+.intro {
+    text-align: center;
+    padding: 55px 20px 30px;
+}
+
+.intro h2 {
+    color: #F2F2F2;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* INTEREST CARDS */
+.interest-card {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: rgba(255,255,255,0.92);
+    margin: 30px 0;
+    padding: 30px;
+    border: 1px solid #D6B77A;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(72,36,20,0.12);
+    transition: 0.4s;
+}
+
+.interest-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(72,36,20,0.2);
+}
+
+.interest-card.reverse {
+    flex-direction: row-reverse;
+}
+
+.interest-card > img {
+    width: 42%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 4px solid #EBCB8B;
+    transition: 0.4s;
+}
+
+.interest-card > img:hover {
+    transform: scale(1.03);
+}
+
+.interest-text {
+    flex: 1;
+}
+
+.number {
+    color: #B58A50;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.interest-text h2 {
+    color: #482414;
+    font-size: 29px;
+    margin: 13px 0 18px;
+}
+
+.interest-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+/* ANIMAL GALLERY */
+.animal-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.animal-item {
+    text-align: center;
+}
+
+.animal-gallery img {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    border: 3px solid #EBCB8B;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+.animal-gallery img:hover {
+    transform: scale(1.08);
+}
+
+.animal-item p {
+    font-size: 13px;
+    margin-top: 7px;
+    color: #70452D;
+}
+
+/* AUDIO PLAYER */
+.audio-player {
+    background: #482414;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.audio-player p {
+    color: #EBCB8B;
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.audio-player audio {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 18px;
+}
+
+.audio-player audio:last-of-type {
+    margin-bottom: 0;
+}
+
+.music-note {
+    color: #EBCB8B;
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+/* FAVOURITE SONGS */
+.song-section {
+    background: #482414;
+    color: #F5EADB;
+    padding: 35px;
+    margin-top: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.song-section h3 {
+    color: #EBCB8B;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.song-list {
+    max-width: 650px;
+    margin: auto;
+}
+
+.song {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 10px;
+    border-bottom: 1px solid rgba(235,203,139,0.4);
+    gap: 15px;
+}
+
+.song:last-child {
+    border-bottom: none;
+}
+
+.song p {
+    line-height: 1.6;
+}
+
+.song small {
+    color: #EBCB8B;
+    font-size: 13px;
+}
+
+/* TRAVEL SECTION */
+.travel-section {
+    background: rgba(255,255,255,0.92);
+    padding: 40px 30px;
+    margin-top: 35px;
+    border-radius: 15px;
+    border: 1px solid #D6B77A;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(72,36,20,0.12);
+}
+
+.travel-section h2 {
+    color: #482414;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.travel-section p {
+    max-width: 800px;
+    margin: 0 auto 20px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.travel-image {
+    width: 100%;
+    max-width: 750px;
+    height: 350px;
+    object-fit: cover;
+    border: 5px solid #EBCB8B;
+    border-radius: 12px;
+    margin: 15px auto;
+}
+
+/* VIDEO */
+.video-section {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.video-section h3 {
+    color: #482414;
+    margin-bottom: 15px;
+}
+
+.video-section video {
+    width: 100%;
+    max-width: 750px;
+    border: 5px solid #EBCB8B;
+    border-radius: 12px;
+    background: #2B1A13;
+}
+
+/* QUOTE */
+.quote {
+    background: #482414;
+    color: #EBCB8B;
+    text-align: center;
+    padding: 45px 25px;
+    margin-top: 35px;
+    border-radius: 15px;
+}
+
+.quote p {
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.quote small {
+    display: block;
+    margin-top: 15px;
+    color: white;
+    letter-spacing: 2px;
+}
+
+/* PAGE NAVIGATION */
+.page-navigation {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 50px auto 65px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.page-button {
+    display: inline-block;
+    background: #482414;
+    color: #EBCB8B;
+    text-decoration: none;
+    padding: 16px 30px;
+    border: 1px solid #C6A16A;
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(72,36,20,0.2);
+}
+
+.page-button:hover {
+    background: #EBCB8B;
+    color: #482414;
+    transform: translateY(-6px);
+}
+
+.previous-arrow {
+    display: inline-block;
+    margin-right: 8px;
+    animation: moveLeft 1s infinite;
+}
+
+.next-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    animation: moveRight 1s infinite;
+}
+
+@keyframes moveRight {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(6px);
+    }
+}
+
+@keyframes moveLeft {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-6px);
+    }
+}
+
+/* FOOTER */
+.copyright {
+    position: relative;
+    z-index: 1;
+    background: #2B1A13;
+    color: #EBCB8B;
+    text-align: left;
+    padding: 25px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+.copyright a {
+    color: #EBCB8B;
+    text-decoration: none;
+}
+
+.copyright a:hover {
+    color: white;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 700px) {
+    body {
+        padding-top: 125px;
+    }
+
+    .navbar {
+        padding: 10px 5px;
+    }
+
+    .navbar a {
+        display: inline-block;
+        font-size: 10px;
+        margin: 6px;
+    }
+
+    .navbar a.top-nav {
+        padding: 7px 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 45px 18px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .interest-card,
+    .interest-card.reverse {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .interest-card > img {
+        width: 100%;
+        height: 230px;
+    }
+
+    .interest-text h2 {
+        font-size: 24px;
+    }
+
+    .interest-text p {
+        font-size: 14px;
+    }
+
+    .animal-gallery img {
+        width: 105px;
+        height: 105px;
+    }
+
+    .song-section {
+        padding: 25px 15px;
+    }
+
+    .song {
+        font-size: 13px;
+    }
+
+    .travel-section {
+        padding: 25px 18px;
+    }
+
+    .travel-image {
+        height: 230px;
+    }
+
+    .page-navigation {
+        flex-direction: column;
+    }
+
+    .page-button {
+        width: 100%;
+        text-align: center;
+        padding: 13px 18px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- BACKGROUND -->
+<div class="background"></div>
+<div class="overlay"></div>
+
+<!-- SPARKLES -->
+<div class="sparkles">
+    <span>✧</span>
+    <span>♡</span>
+    <span>✦</span>
+    <span>୨୧</span>
+    <span>☆</span>
+</div>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+    <a href="index.html">HOME</a>
+    <a href="myself.html">ABOUT ME</a>
+    <a href="family.html">MY FAMILY</a>
+    <a href="friends.html">FRIENDS</a>
+    <a href="memories.html">MEMORIES</a>
+    <a href="interest.html" class="active">INTEREST</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contactme.html">CONTACT ME</a>
+    <a href="#top" class="top-nav">↑ BACK TO TOP</a>
+</nav>
+
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="decoration">✧･ﾟ: *✧･ﾟ:*</div>
+
+        <h1>MY INTERESTS</h1>
+
+        <p>
+            A little collection of the things that make me happy.
+            From my love for animals and books to music, games
+            and travelling, these are the little things that
+            make my everyday life more meaningful.
+        </p>
+
+        <div class="decoration">♡ ✦ ♡</div>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="intro">
+        <h2>A LITTLE ABOUT WHAT I LOVE</h2>
+
+        <p>
+            I believe that happiness can be found in the simplest
+            things. Everyone has their own interests and hobbies
+            that make life more enjoyable. For me, these activities
+            are more than just ways to spend my free time.
+            They allow me to express myself, relax and create
+            beautiful memories.
+        </p>
+    </div>
+
+    <!-- INTEREST 1: ANIMALS -->
+    <div class="interest-card">
+        <img src="images/animals.jpeg" alt="My Favourite Animals">
+
+        <div class="interest-text">
+            <span class="number">01 / MY LOVE FOR ANIMALS</span>
+
+            <h2>Animals ♡</h2>
+
+            <p>
+                I have always been fascinated by animals because
+                each of them has its own unique beauty, personality
+                and characteristics. I find geckos interesting
+                because of their ability to climb walls and their
+                tiny appearance. Birds are another animal I admire
+                because of their beautiful feathers, colourful
+                appearances and lovely sounds. I also find iguanas
+                fascinating because of their unique appearance,
+                long tails and interesting movements.
+            </p>
+
+            <p>
+                Besides that, I have a special love for cats and
+                rabbits. Cats are adorable, playful and independent,
+                while rabbits attract me with their soft fur,
+                long ears and gentle nature. I enjoy watching
+                these animals and learning more about them.
+                I believe every animal deserves kindness,
+                love and proper care.
+            </p>
+        </div>
+    </div>
+
+    <!-- ANIMAL GALLERY -->
+    <div class="interest-card reverse">
+        <div class="interest-text">
+            <span class="number">MY FAVOURITE CREATURES</span>
+
+            <h2>Little Animal Gallery</h2>
+
+            <p>
+                Here are some of the animals that I find cute,
+                interesting and fascinating. Each one has its
+                own special characteristics that make me
+                appreciate them even more.
+            </p>
+
+            <div class="animal-gallery">
+                <div class="animal-item">
+                    <img src="images/gecko.jpeg" alt="Gecko">
+                    <p>Gecko</p>
+                </div>
+
+                <div class="animal-item">
+                    <img src="images/bird.jpeg" alt="Bird">
+                    <p>Bird</p>
+                </div>
+
+                <div class="animal-item">
+                    <img src="images/iguana.jpeg" alt="Iguana">
+                    <p>Iguana</p>
+                </div>
+
+                <div class="animal-item">
+                    <img src="images/cat.jpeg" alt="Cat">
+                    <p>Cat</p>
+                </div>
+
+                <div class="animal-item">
+                    <img src="images/rabbit.jpg" alt="Rabbit">
+                    <p>Rabbit</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTEREST 2: BOOKS AND MUSIC -->
+    <div class="interest-card">
+        <img src="images/reading.jpeg" alt="Books and Music">
+
+        <div class="interest-text">
+            <span class="number">02 / MY LITTLE ESCAPE</span>
+
+            <h2>Pages & Melodies ♡</h2>
+
+            <p>
+                I have always enjoyed reading books because they
+                allow me to explore different worlds, discover
+                new ideas and experience stories through my
+                imagination. Reading is one of my favourite ways
+                to spend my free time, especially when I want
+                to relax and take a break from my daily routine.
+            </p>
+
+            <p>
+                I also love listening to music while reading
+                because it creates a peaceful atmosphere that
+                makes the experience even more enjoyable.
+                The combination of a good book and my favourite
+                songs helps me escape from the noise around me,
+                calm my thoughts and find comfort in my own
+                little world. To me, both books and music are
+                meaningful parts of my life because they bring
+                me happiness, relaxation and a sense of inner peace.
+            </p>
+
+            <h3 style="color:#70452D; margin:20px 0 10px;">
+                A Little Playlist of Mine ♬
+            </h3>
+
+            <div class="audio-player">
+                <p>Kisah Tercipta - Faizal Tahir</p>
+                <audio controls>
+                    <source src="audio2/song5.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+
+                <p>Pulanglah - jsprgry</p>
+                <audio controls>
+                    <source src="audio2/song6.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+
+                <p>Housewife - Tate McRae</p>
+                <audio controls>
+                    <source src="audio2/song7.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+
+                <p>Crush - Yuna ft. USHER</p>
+                <audio controls>
+                    <source src="audio2/song8.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+
+                <div class="music-note">
+                    A little music makes every quiet moment feel special.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVOURITE SONGS -->
+    <div class="song-section">
+        <h3>MY FAVOURITE SONGS ♬</h3>
+
+        <div class="song-list">
+            <div class="song">
+                <p>
+                    <b>01. Kisah Tercipta</b><br>
+                    <small>Faizal Tahir</small>
+                </p>
+                <span>♫</span>
+            </div>
+
+            <div class="song">
+                <p>
+                    <b>02. MAJAL</b><br>
+                    <small>Swanz, ASMAI</small>
+                </p>
+                <span>♫</span>
+            </div>
+
+            <div class="song">
+                <p>
+                    <b>03. For the Rest of My Life</b><br>
+                    <small>Maher Zain</small>
+                </p>
+                <span>♫</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTEREST 3: GAMES -->
+    <div class="interest-card reverse">
+        <img src="images/games.jpeg" alt="My Gaming Interests">
+
+        <div class="interest-text">
+            <span class="number">03 / MY WAY TO HAVE FUN</span>
+
+            <h2>Gaming & Entertainment</h2>
+
+            <p>
+                Gaming is one of the activities I enjoy whenever
+                I have free time. Among all the games I have tried,
+                Mobile Legends: Bang Bang (MLBB) is the one I love
+                the most. I enjoy the competitive atmosphere,
+                exciting matches and strategies involved in the
+                game. Choosing my favourite heroes, improving
+                my gameplay and working together with teammates
+                make every match more enjoyable.
+            </p>
+
+            <p>
+                Apart from MLBB, I also enjoy playing Roblox and Genshin Impact.
+                What I like most about Roblox is the variety
+                of experiences it offers while Genshin Impact teaches me on how to build powerful characters with items as well as I can meet many online friends all over the world. I can explore different
+                worlds, try out various games and enjoy creative
+                activities. It is also a fun way to spend time
+                with friends. Whether I am playing a competitive
+                match or exploring a new virtual world, gaming
+                always gives me something enjoyable to look
+                forward to.
+            </p>
+        </div>
+    </div>
+
+    <!-- INTEREST 4: TRAVEL -->
+    <div class="travel-section">
+        <h2>04 / TRAVEL & ADVENTURES</h2>
+
+        <p>
+            Travelling is something I truly enjoy, especially
+            when I get to experience new places with the people
+            I love. For me, a trip is not just about visiting
+            beautiful destinations. It is also about enjoying
+            the journey, trying different food, discovering
+            new surroundings and creating memories together.
+        </p>
+
+        <p>
+            Recently, my friends and I went on a trip to Langkawi.
+            It was my first time travelling with my friends,
+            and it became such a memorable experience. We had
+            the chance to explore new places, share laughter
+            and enjoy our time together. It reminded me that
+            the best part of travelling is often the people
+            who make every moment special.
+        </p>
+
+        <img src="images/travel.jpeg"
+             class="travel-image"
+             alt="Travel Memory">
+
+        <p>
+            Every journey gives me something special to remember.
+            I hope to explore more places in the future and
+            collect many more unforgettable memories along
+            the way.
+        </p>
+
+        <!-- TRAVEL VLOG -->
+        <div class="video-section">
+            <h3>A LITTLE MEMORY FROM LANGKAWI ♡</h3>
+
+            <video controls>
+                <source src="video/langkawi-vlog.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+
+            <p style="text-align:center; font-size:13px; margin-top:10px;">
+                A short vlog capturing some wonderful moments
+                from our trip.
+            </p>
+        </div>
+    </div>
+
+    <!-- QUOTE -->
+    <div class="quote">
+        <p>
+            "Enjoy the little things in life, because one day
+            you will look back and realise they were the big things."
+        </p>
+
+        <small>♡ MY LITTLE WORLD ♡</small>
+    </div>
+
+    <!-- PREVIOUS AND NEXT PAGE -->
+    <div class="page-navigation">
+        <a href="memories.html" class="page-button">
+            <span class="previous-arrow">←</span>
+            Previous Page
+        </a>
+
+        <a href="gallery.html" class="page-button">
+            Next Page
+            <span class="next-arrow">→</span>
+        </a>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="copyright">
+    <p>
+        © 2026 Nur Qhadhija | Personal Website.
+        All Rights Reserved.
+    </p>
+
+    <p>Made with ♡</p>
+
+    <a href="https://www.instagram.com/qhar_d?cnvx=MWZlYzQ0aHc0N2htMg=="
+       target="_blank">
+        Instagram : @qhar_d
+    </a>
+
+    <br>
+
+    <a href="https://www.tiktok.com/@qhr_d?_r=1&_t=ZS-9Bdh5o3beza"
+       target="_blank">
+        TikTok : @qhr_d
+    </a>
+</div>
+
+</body>
+</html>

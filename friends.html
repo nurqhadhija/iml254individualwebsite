@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>My Friends | Personal Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding-top: 85px;
+    font-family: Georgia, serif;
+    color: #2B1A13;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background-image: url("images/background.jpeg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px);
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(248,239,227,0.18);
+    z-index: -1;
+}
+
+/* DECORATIVE SYMBOLS */
+.sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.sparkles span {
+    position: absolute;
+    color: #EBCB8B;
+    font-size: 23px;
+    animation: blink 3s infinite ease-in-out;
+    text-shadow: 0 0 10px rgba(235,203,139,0.8);
+}
+
+.sparkles span:nth-child(1) { top: 15%; left: 8%; }
+.sparkles span:nth-child(2) { top: 28%; right: 8%; animation-delay: .5s; }
+.sparkles span:nth-child(3) { top: 55%; left: 5%; animation-delay: 1s; }
+.sparkles span:nth-child(4) { top: 75%; right: 10%; animation-delay: 1.5s; }
+.sparkles span:nth-child(5) { top: 88%; left: 45%; animation-delay: .7s; }
+.sparkles span:nth-child(6) { top: 12%; right: 30%; animation-delay: 1.2s; }
+
+@keyframes blink {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.7);
+    }
+    50% {
+        opacity: .9;
+        transform: scale(1.25);
+    }
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    background: #482414;
+    padding: 19px 12px;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 5px 9px;
+    letter-spacing: 1px;
+    transition: .3s;
+    position: relative;
+}
+
+.navbar a:not(.top-nav)::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #EBCB8B;
+    left: 0;
+    bottom: -7px;
+    transition: .3s;
+}
+
+.navbar a:not(.top-nav):hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #EBCB8B;
+}
+
+/* BACK TO TOP NAVIGATION BUTTON */
+.navbar a.top-nav {
+    border: 1px solid #d6b77a88;
+    border-radius: 30px;
+    padding: 9px 13px;
+    margin-left: 8px;
+    color: #EBCB8B;
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+.navbar a.top-nav::after {
+    display: none;
+}
+
+.navbar a.top-nav:hover {
+    background: #EBCB8B;
+    color: #482414;
+    box-shadow: 0 0 18px #ebcb8b66;
+    transform: translateY(-3px);
+}
+
+/* MAIN CONTAINER */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+/* HERO SECTION */
+.hero {
+    text-align: center;
+    padding: 75px 30px;
+    background: rgba(255,250,243,.94);
+    border: 1px solid #D6B77A;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(72,36,20,.13);
+    animation: fadeIn 1.5s ease;
+}
+
+.hero .small-title {
+    color: #A27B4B;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    color: #482414;
+    font-size: 48px;
+    letter-spacing: 5px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.hero .line {
+    width: 90px;
+    height: 2px;
+    background: #C6A16A;
+    margin: 20px auto;
+}
+
+.hero p {
+    color: #70452D;
+    max-width: 720px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* SECTION INTRODUCTION */
+.intro {
+    text-align: center;
+    margin: 65px 0 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.intro h2 {
+    color: #482414;
+    font-size: 27px;
+    letter-spacing: 3px;
+    font-weight: normal;
+}
+
+.intro p {
+    color: #70452D;
+    font-style: italic;
+    font-size: 15px;
+}
+
+/* FRIENDSHIP CARD */
+.friend-card {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    background: rgba(255,250,243,.95);
+    margin: 30px 0;
+    padding: 30px;
+    border: 1px solid #D6B77A;
+    box-shadow: 0 8px 25px rgba(72,36,20,.12);
+    border-radius: 5px;
+    position: relative;
+    z-index: 1;
+    transition: .4s;
+    animation: fadeIn 1.2s ease;
+}
+
+.friend-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 30px rgba(72,36,20,.18);
+}
+
+.friend-card.reverse {
+    flex-direction: row-reverse;
+}
+
+/* IMAGE FRAME */
+.friend-image {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.friend-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border: 7px solid white;
+    outline: 1px solid #D6B77A;
+    box-shadow: 0 8px 20px rgba(72,36,20,.16);
+    transition: .5s;
+}
+
+.friend-image img:hover {
+    transform: scale(1.025);
+}
+
+.image-caption {
+    text-align: center;
+    color: #8A6847;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* TEXT CONTENT */
+.friend-info {
+    flex: 1;
+    padding: 15px;
+}
+
+.friend-info .number {
+    color: #B18A57;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.friend-info h2 {
+    color: #482414;
+    font-size: 31px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.friend-info .divider {
+    width: 65px;
+    height: 2px;
+    background: #C6A16A;
+    margin: 20px 0;
+}
+
+.friend-info p {
+    color: #594437;
+    font-size: 15px;
+    line-height: 2;
+    text-align: justify;
+    margin-bottom: 16px;
+}
+
+/* FRIENDSHIP QUOTE */
+.memory-quote {
+    position: relative;
+    z-index: 1;
+    max-width: 950px;
+    margin: 65px auto;
+    padding: 55px 30px;
+    background: #482414;
+    color: #EBCB8B;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(72,36,20,.2);
+}
+
+.memory-quote h2 {
+    font-size: 23px;
+    letter-spacing: 4px;
+    font-weight: normal;
+}
+
+.memory-quote p {
+    font-size: 17px;
+    font-style: italic;
+    line-height: 2;
+}
+
+/* PAGE NAVIGATION */
+.page-navigation {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 50px auto 65px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.page-button {
+    display: inline-block;
+    background: #482414;
+    color: #EBCB8B;
+    text-decoration: none;
+    padding: 16px 30px;
+    border: 1px solid #C6A16A;
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: .4s;
+    box-shadow: 0 5px 15px rgba(72,36,20,.2);
+}
+
+.page-button:hover {
+    background: #EBCB8B;
+    color: #482414;
+    transform: translateY(-6px);
+}
+
+.next-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    animation: moveRight 1s infinite;
+}
+
+.previous-arrow {
+    display: inline-block;
+    margin-right: 8px;
+    animation: moveLeft 1s infinite;
+}
+
+@keyframes moveRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+}
+
+@keyframes moveLeft {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-6px); }
+}
+
+/* FOOTER */
+.copyright {
+    position: relative;
+    z-index: 1;
+    background: #2B1A13;
+    color: #EBCB8B;
+    text-align: left;
+    padding: 25px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.copyright a {
+    color: #EBCB8B;
+    text-decoration: none;
+}
+
+.copyright a:hover {
+    color: white;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 700px) {
+    body {
+        padding-top: 125px;
+    }
+
+    .navbar {
+        padding: 10px 5px;
+    }
+
+    .navbar a {
+        display: inline-block;
+        font-size: 10px;
+        margin: 6px;
+    }
+
+    .navbar a.top-nav {
+        padding: 7px 10px;
+    }
+
+    .container {
+        padding: 12px;
+        margin-top: 20px;
+    }
+
+    .hero {
+        padding: 45px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+        letter-spacing: 3px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .intro h2 {
+        font-size: 22px;
+    }
+
+    .friend-card,
+    .friend-card.reverse {
+        flex-direction: column;
+        gap: 20px;
+        padding: 18px;
+    }
+
+    .friend-image {
+        width: 100%;
+    }
+
+    .friend-image img {
+        height: 260px;
+    }
+
+    .friend-info {
+        width: 100%;
+        padding: 5px;
+    }
+
+    .friend-info h2 {
+        font-size: 25px;
+    }
+
+    .friend-info p {
+        font-size: 14px;
+    }
+
+    .memory-quote {
+        margin: 40px 12px;
+        padding: 35px 20px;
+    }
+
+    .memory-quote h2 {
+        font-size: 19px;
+    }
+
+    .memory-quote p {
+        font-size: 14px;
+    }
+
+    .page-navigation {
+        flex-direction: column;
+    }
+
+    .page-button {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- BACKGROUND -->
+<div class="background"></div>
+<div class="background-overlay"></div>
+
+<!-- DECORATIVE SYMBOLS -->
+<div class="sparkles">
+    <span>✧</span>
+    <span>♡</span>
+    <span>✦</span>
+    <span>୨୧</span>
+    <span>☆</span>
+    <span>⋆</span>
+</div>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+    <a href="index.html">HOME</a>
+    <a href="myself.html">ABOUT ME</a>
+    <a href="family.html">MY FAMILY</a>
+    <a href="friends.html" class="active">FRIENDS</a>
+    <a href="memories.html">MEMORIES</a>
+    <a href="interest.html">INTEREST</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contactme.html">CONTACT ME</a>
+    <a href="#top" class="top-nav">↑ BACK TO TOP</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <p class="small-title">
+            THE PEOPLE WHO MAKE LIFE BEAUTIFUL
+        </p>
+
+        <h1>MY FRIENDS</h1>
+
+        <div class="line"></div>
+
+        <p>
+            Life becomes more meaningful when it is shared
+            with the right people. Through laughter,
+            unforgettable experiences and little everyday
+            moments, my friends have become a beautiful
+            part of my journey. Each friendship holds
+            memories that I will always treasure.
+        </p>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="intro">
+        <h2>A COLLECTION OF MEMORIES</h2>
+        <p>Different chapters, special people, endless memories ♡</p>
+    </div>
+
+    <!-- DIPLOMA FRIENDS -->
+    <div class="friend-card">
+        <div class="friend-image">
+            <img src="images/diploma-friends.jpeg" alt="Diploma Friends">
+            <div class="image-caption">
+                LITTLE MOMENTS, BIG MEMORIES
+            </div>
+        </div>
+
+        <div class="friend-info">
+            <span class="number">01 — UNIVERSITY LIFE</span>
+            <h2>Diploma Friends</h2>
+            <div class="divider"></div>
+
+            <p>
+                My diploma journey has introduced me to
+                wonderful people who have made university
+                life more memorable. What started as
+                unfamiliar faces slowly turned into
+                friendships filled with laughter,
+                experiences and unforgettable moments.
+            </p>
+
+            <p>
+                From attending classes and completing
+                assignments to sharing stories and
+                enjoying our free time together, every
+                experience has become a part of my
+                favourite memories.
+            </p>
+
+            <p>
+                I hope that even when our paths take us
+                in different directions, the friendship
+                we have built will always remain special.
+            </p>
+        </div>
+    </div>
+
+    <!-- HIGH SCHOOL FRIENDS -->
+    <div class="friend-card reverse">
+        <div class="friend-image">
+            <img src="images/school-friends.jpeg" alt="High School Friends">
+            <div class="image-caption">
+                MEMORIES FROM THE GOOD OLD DAYS
+            </div>
+        </div>
+
+        <div class="friend-info">
+            <span class="number">02 — SCHOOL DAYS</span>
+            <h2>High School Friends</h2>
+            <div class="divider"></div>
+
+            <p>
+                My high school years will always hold
+                a special place in my heart because
+                they were filled with experiences
+                shared with people who made those
+                days unforgettable. I always hold them dear in my heart.
+            </p>
+
+            <p>
+                From silly jokes and classroom
+                conversations to school activities
+                and unexpected adventures, we created
+                memories that I still look back on
+                with a smile.
+            </p>
+
+            <p>
+                Time may have passed and life may have
+                changed, but I will always be grateful
+                for the friendships and memories from
+                this chapter of my life.
+            </p>
+        </div>
+    </div>
+
+    <!-- WINNING TEAM -->
+    <div class="friend-card">
+        <div class="friend-image">
+            <img src="images/winning-team.jpeg" alt="Esport Winning Team">
+            <div class="image-caption">
+                TOGETHER WE MADE IT HAPPEN
+            </div>
+        </div>
+
+        <div class="friend-info">
+            <span class="number">03 — TEAMWORK & ACHIEVEMENT</span>
+            <h2>Winning Team</h2>
+            <div class="divider"></div>
+
+            <p>
+                While pursuing my dream as one of esport players for our university, being part of this team was an experience
+                that taught me so much about teamwork,
+                commitment and believing in one another.
+                Every person played an important role
+                in making our journey meaningful.
+            </p>
+
+            <p>
+                Behind every achievement were moments
+                of preparation, challenges, encouragement
+                and determination. We learned to work
+                together and support one another
+                throughout the process.
+            </p>
+
+            <p>
+                The achievement itself was something
+                to celebrate, but the friendships and
+                experiences we gained along the way
+                are what I will treasure the most.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FRIENDSHIP QUOTE -->
+<div class="memory-quote">
+    <h2>FRIENDSHIP IS A TREASURE</h2>
+
+    <p>
+        “Some memories fade with time, but the people
+        who made those moments special will always
+        have a place in our hearts.”
+    </p>
+</div>
+
+<!-- PREVIOUS & NEXT PAGE -->
+<div class="page-navigation">
+    <a href="family.html" class="page-button">
+        <span class="previous-arrow">←</span>
+        Previous Page
+    </a>
+
+    <a href="interest.html" class="page-button">
+        Next Page
+        <span class="next-arrow">→</span>
+    </a>
+</div>
+
+<!-- FOOTER -->
+<div class="copyright">
+    <p>
+        © 2026 Nur Qhadhija | Personal Website.
+        All Rights Reserved.
+    </p>
+
+    <p>Made with ♡</p>
+
+    <a href="https://www.instagram.com/qhar_d?cnvx=MWZlYzQ0aHc0N2htMg==" target="_blank">
+        Instagram : @qhar_d
+    </a>
+
+    <br><br>
+
+    <a href="https://www.tiktok.com/@qhr_d?_r=1&_t=ZS-9Bdh5o3beza" target="_blank">
+        TikTok : @qhr_d
+    </a>
+</div>
+
+</body>
+</html>

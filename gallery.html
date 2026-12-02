@@ -1,0 +1,1172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>My Gallery</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    color: #2B1A13;
+    background: #F5EADB;
+    padding-top: 75px;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background-image: url("images/background.jpeg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px);
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(245,234,219,0.72);
+    z-index: -1;
+}
+
+/* NAVIGATION */
+.navbar {
+    background: rgba(72,36,20,0.97);
+    padding: 22px 10px;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 12px;
+    letter-spacing: 1px;
+    display: inline-block;
+    transition: 0.35s;
+}
+
+.navbar a:hover {
+    color: #EBCB8B;
+    transform: translateY(-3px);
+}
+
+.navbar a.active {
+    color: #EBCB8B;
+    border-bottom: 2px solid #EBCB8B;
+    padding-bottom: 8px;
+}
+
+/* BACK TO TOP NAVBAR BUTTON */
+.navbar a.top-nav {
+    border: 1px solid #d6b77a88;
+    border-radius: 30px;
+    padding: 9px 13px;
+    margin-left: 8px;
+    color: #EBCB8B;
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+.navbar a.top-nav:hover {
+    background: #EBCB8B;
+    color: #482414;
+    box-shadow: 0 0 18px #ebcb8b66;
+    transform: translateY(-3px);
+}
+
+/* MAIN CONTAINER */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 28px;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,0.88);
+    text-align: center;
+    padding: 90px 25px;
+    border: 1px solid #D6B77A;
+    border-radius: 3px;
+    box-shadow: 0 12px 35px rgba(72,36,20,0.10);
+    animation: heroReveal 1.2s ease both;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(181,138,80,0.45);
+    transform: rotate(45deg);
+}
+
+.hero::before {
+    top: -65px;
+    left: -40px;
+}
+
+.hero::after {
+    bottom: -65px;
+    right: -40px;
+}
+
+.hero-label {
+    color: #A47B48;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    color: #482414;
+    font-size: 55px;
+    font-weight: normal;
+    letter-spacing: 7px;
+    margin: 22px 0;
+}
+
+.hero-line {
+    width: 75px;
+    height: 1px;
+    background: #B58A50;
+    margin: 20px auto;
+}
+
+.hero p {
+    color: #70452D;
+    font-size: 16px;
+    line-height: 2;
+    max-width: 650px;
+    margin: auto;
+}
+
+.hero-symbol {
+    color: #B58A50;
+    font-size: 23px;
+    margin-top: 25px;
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+/* INTRODUCTION */
+.intro {
+    text-align: center;
+    padding: 75px 20px 45px;
+    animation: fadeUp 1s ease both;
+}
+
+.intro-label {
+    color: #A47B48;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.intro h2 {
+    color: #482414;
+    font-size: 29px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 17px 0;
+}
+
+.intro p {
+    color: #70452D;
+    max-width: 720px;
+    margin: auto;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* GALLERY HEADER */
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-bottom: 1px solid rgba(181,138,80,0.6);
+    padding-bottom: 17px;
+    margin: 25px 0 30px;
+}
+
+.gallery-heading h2 {
+    color: #482414;
+    font-size: 21px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.gallery-heading p {
+    color: #9B7953;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* GALLERY GRID */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* PHOTO CARD */
+.gallery-card {
+    position: relative;
+    background: rgba(255,255,255,0.91);
+    padding: 11px;
+    border: 1px solid rgba(214,183,122,0.8);
+    box-shadow: 0 5px 18px rgba(72,36,20,0.08);
+    overflow: hidden;
+    transition: transform 0.45s ease,
+                box-shadow 0.45s ease;
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.gallery-card.visible {
+    animation: cardReveal 0.8s ease forwards;
+}
+
+.gallery-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 17px 35px rgba(72,36,20,0.17);
+}
+
+.photo-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #E8D9C5;
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.7s ease,
+                filter 0.5s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.07);
+    filter: brightness(0.88);
+}
+
+/* IMAGE OVERLAY */
+.photo-wrap::after {
+    content: "VIEW PHOTO  ↗";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 10px;
+    text-align: center;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 3px;
+    background: linear-gradient(transparent, rgba(43,26,19,0.75));
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.4s;
+    pointer-events: none;
+}
+
+.gallery-card:hover .photo-wrap::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CAPTION */
+.gallery-caption {
+    text-align: center;
+    padding: 19px 8px 13px;
+}
+
+.gallery-caption span {
+    display: block;
+    color: #B58A50;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 9px;
+}
+
+.gallery-caption h3 {
+    color: #482414;
+    font-size: 17px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.gallery-caption p {
+    color: #9B7953;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+/* MEMORY SECTION */
+.memory-section {
+    text-align: center;
+    background: rgba(255,255,255,0.83);
+    border: 1px solid #D6B77A;
+    padding: 50px 25px;
+    margin-top: 65px;
+    box-shadow: 0 7px 22px rgba(72,36,20,0.08);
+}
+
+.memory-section .small-title {
+    color: #A47B48;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.memory-section h2 {
+    color: #482414;
+    font-size: 27px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 17px 0;
+}
+
+.memory-section p {
+    max-width: 700px;
+    margin: auto;
+    color: #70452D;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* QUOTE */
+.quote {
+    text-align: center;
+    padding: 65px 25px;
+    margin-top: 35px;
+    background: #482414;
+    color: #EBCB8B;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote::before,
+.quote::after {
+    content: "✧";
+    position: absolute;
+    color: rgba(235,203,139,0.2);
+    font-size: 80px;
+}
+
+.quote::before {
+    top: 5px;
+    left: 30px;
+}
+
+.quote::after {
+    bottom: 5px;
+    right: 30px;
+}
+
+.quote p {
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+}
+
+.quote small {
+    display: block;
+    margin-top: 20px;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+/* LIGHTBOX */
+.lightbox {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    position: fixed;
+    inset: 0;
+    background: rgba(25,15,10,0.95);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px;
+    transition: opacity 0.35s ease,
+                visibility 0.35s ease;
+}
+
+.lightbox.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.lightbox img {
+    max-width: 88%;
+    max-height: 72vh;
+    object-fit: contain;
+    border: 5px solid #EBCB8B;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    transform: scale(0.88);
+    transition: transform 0.4s ease;
+}
+
+.lightbox.show img {
+    transform: scale(1);
+}
+
+.lightbox p {
+    color: #EBCB8B;
+    margin-top: 20px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close:hover {
+    color: #EBCB8B;
+    transform: rotate(90deg);
+}
+
+/* PAGE NAVIGATION */
+.page-navigation {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 50px auto 65px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.page-button {
+    display: inline-block;
+    background: #482414;
+    color: #EBCB8B;
+    text-decoration: none;
+    padding: 16px 30px;
+    border: 1px solid #C6A16A;
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(72,36,20,0.2);
+}
+
+.page-button:hover {
+    background: #EBCB8B;
+    color: #482414;
+    transform: translateY(-6px);
+}
+
+.previous-arrow {
+    display: inline-block;
+    margin-right: 8px;
+    animation: moveLeft 1s infinite;
+}
+
+.next-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    animation: moveRight 1s infinite;
+}
+
+@keyframes moveRight {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(6px);
+    }
+}
+
+@keyframes moveLeft {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-6px);
+    }
+}
+
+/* FOOTER */
+.copyright {
+    position: relative;
+    z-index: 1;
+    background: #2B1A13;
+    color: #EBCB8B;
+    text-align: left;
+    padding: 28px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 2;
+}
+
+.copyright a {
+    color: #EBCB8B;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.copyright a:hover {
+    color: white;
+}
+
+/* ANIMATIONS */
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* MOBILE */
+@media screen and (max-width: 800px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .gallery-card img {
+        height: 230px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    body {
+        padding-top: 95px;
+    }
+
+    .navbar {
+        padding: 12px 5px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+        margin: 7px;
+    }
+
+    .navbar a.top-nav {
+        margin-left: 7px;
+        padding: 7px 10px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .hero {
+        padding: 60px 18px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .intro {
+        padding: 50px 10px 30px;
+    }
+
+    .intro h2 {
+        font-size: 22px;
+    }
+
+    .intro p {
+        font-size: 14px;
+    }
+
+    .gallery-heading {
+        display: block;
+        text-align: center;
+    }
+
+    .gallery-heading h2 {
+        font-size: 18px;
+    }
+
+    .gallery-heading p {
+        margin-top: 10px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .gallery-card img {
+        height: 290px;
+    }
+
+    .memory-section {
+        padding: 35px 18px;
+    }
+
+    .memory-section h2 {
+        font-size: 22px;
+    }
+
+    .quote {
+        padding: 45px 20px;
+    }
+
+    .quote p {
+        font-size: 17px;
+    }
+
+    .page-navigation {
+        flex-direction: column;
+    }
+
+    .page-button {
+        width: 100%;
+        text-align: center;
+        padding: 13px 18px;
+        font-size: 12px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 65vh;
+    }
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- BACKGROUND -->
+<div class="background"></div>
+<div class="overlay"></div>
+
+<!-- NAVIGATION -->
+<nav class="navbar" aria-label="Main navigation">
+    <a href="index.html">HOME</a>
+    <a href="myself.html">ABOUT ME</a>
+    <a href="family.html">MY FAMILY</a>
+    <a href="friends.html">FRIENDS</a>
+    <a href="memories.html">MEMORIES</a>
+    <a href="interest.html">INTEREST</a>
+    <a href="gallery.html" class="active">GALLERY</a>
+    <a href="contactme.html">CONTACT ME</a>
+    <a href="#top" class="top-nav">↑ BACK TO TOP</a>
+</nav>
+
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <span class="hero-label">A personal collection</span>
+        <h1>MY GALLERY</h1>
+        <div class="hero-line"></div>
+
+        <p>
+            A little space filled with photographs, treasured
+            memories and moments that will always have a special
+            place in my heart.
+        </p>
+
+        <div class="hero-symbol">✧ ♡ ✧</div>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="intro">
+        <span class="intro-label">THE BEAUTY OF LITTLE THINGS</span>
+
+        <h2>Moments I Want to Remember</h2>
+
+        <p>
+            Life is made up of little moments that become
+            beautiful memories. Every photograph holds a story,
+            a feeling or a special experience that I never want
+            to forget. This gallery is a collection of moments
+            that remind me of happiness, friendship, family
+            and the wonderful experiences along the way.
+        </p>
+    </div>
+
+    <!-- GALLERY HEADING -->
+    <div class="gallery-heading">
+        <h2>THE PHOTO JOURNAL</h2>
+        <p>20 PHOTOGRAPHS &nbsp; / &nbsp; LITTLE MEMORIES</p>
+    </div>
+
+    <!-- PHOTO GRID -->
+    <div class="gallery-grid">
+
+        <!-- ORIGINAL GALLERY PHOTOS -->
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/photo1.jpeg" alt="A special memory" data-caption="A Day to Treasure">
+            </div>
+            <div class="gallery-caption">
+                <span>01 / MOMENTS</span>
+                <h3>A Day to Treasure</h3>
+                <p>One of those little moments I wish I could experience all over again.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/photo2.jpeg" alt="A beautiful moment" data-caption="Happiness in a Picture">
+            </div>
+            <div class="gallery-caption">
+                <span>02 / HAPPINESS</span>
+                <h3>Happiness in a Picture</h3>
+                <p>A simple photograph, but a beautiful feeling attached to it.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/photo3.jpeg" alt="A favourite photograph" data-caption="A Moment of My Own">
+            </div>
+            <div class="gallery-caption">
+                <span>03 / MY FAVOURITES</span>
+                <h3>A Moment of My Own</h3>
+                <p>Taking a little time to enjoy life and appreciate where I am.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/family1.jpeg" alt="Family memory" data-caption="My Forever Support System">
+            </div>
+            <div class="gallery-caption">
+                <span>04 / FAMILY</span>
+                <h3>My Forever Support System</h3>
+                <p>The people who stand beside me and make every journey meaningful.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/family2.jpeg" alt="Family together" data-caption="Little Moments with Family">
+            </div>
+            <div class="gallery-caption">
+                <span>05 / TOGETHER</span>
+                <h3>Little Moments with Family</h3>
+                <p>It is always the simplest moments together that mean the most.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/family3.jpeg" alt="Family photograph" data-caption="A Love Like No Other">
+            </div>
+            <div class="gallery-caption">
+                <span>06 / LOVE</span>
+                <h3>A Love Like No Other</h3>
+                <p>Forever thankful for the love, laughter and memories we share.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/diploma-friends.jpeg" alt="Diploma friends" data-caption="The Diploma Chapter">
+            </div>
+            <div class="gallery-caption">
+                <span>07 / FRIENDSHIP</span>
+                <h3>The Diploma Chapter</h3>
+                <p>Assignments, laughter and friendships that made the journey special.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/school-friends.jpeg" alt="School friends" data-caption="Back to the Good Old Days">
+            </div>
+            <div class="gallery-caption">
+                <span>08 / OLD MEMORIES</span>
+                <h3>Back to the Good Old Days</h3>
+                <p>Looking back at the people and moments that shaped my younger days.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/winning-team.jpeg" alt="Winning team" data-caption="We Did It Together">
+            </div>
+            <div class="gallery-caption">
+                <span>09 / ACHIEVEMENT</span>
+                <h3>We Did It Together</h3>
+                <p>A proud achievement made sweeter by the people who shared it with me.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/travel.jpeg" alt="Travel memory" data-caption="Somewhere Worth Exploring">
+            </div>
+            <div class="gallery-caption">
+                <span>10 / ADVENTURE</span>
+                <h3>Somewhere Worth Exploring</h3>
+                <p>New surroundings, fresh experiences and stories to bring home.</p>
+            </div>
+        </div>
+
+        <!-- SIX NEW MEMORY PHOTOS -->
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/memory1.jpeg" alt="My first medal at age eight" data-caption="My First Little Victory">
+            </div>
+            <div class="gallery-caption">
+                <span>11 / CHILDHOOD</span>
+                <h3>My First Little Victory</h3>
+                <p>My first medal at just eight! I couldn't wait to get home and proudly show my mum. A childhood memory I'll never forget.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/memory2.jpeg" alt="My last day at work" data-caption="Goodbyes Are Never Easy">
+            </div>
+            <div class="gallery-caption">
+                <span>12 / WORK MEMORIES</span>
+                <h3>Goodbyes Are Never Easy</h3>
+                <p>Leaving was difficult because the people I worked with made every day feel special. Definitely a chapter to remember.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/memory3.jpeg" alt="University programme" data-caption="A Day Full of University Fun">
+            </div>
+            <div class="gallery-caption">
+                <span>13 / UNIVERSITY</span>
+                <h3>A Day Full of University Fun</h3>
+                <p>Being one of the people in charge of a university programme was such an experience. And the bubbles made it even more fun hehe ;p</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/memory4.jpeg" alt="First place in faculty MLBB esports" data-caption="A Victory for Our Faculty">
+            </div>
+            <div class="gallery-caption">
+                <span>14 / ACHIEVEMENT</span>
+                <h3>A Victory for Our Faculty</h3>
+                <p>FIRST place in the MLBB E-Sport category for our faculty! A proud achievement and a moment to celebrate. Alhamdulillah!</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/memory5.jpeg" alt="Hiking at Gunung Jerai" data-caption="Reaching New Heights">
+            </div>
+            <div class="gallery-caption">
+                <span>15 / ADVENTURE</span>
+                <h3>Reaching New Heights</h3>
+                <p>A hiking adventure at Gunung Jerai! Tired legs, beautiful scenery and memories that made every step worthwhile.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/memory6.jpeg" alt="A colourful personal memory" data-caption="A Splash of Colour">
+            </div>
+            <div class="gallery-caption">
+                <span>16 / COLOURFUL MOMENTS</span>
+                <h3>A Splash of Colour</h3>
+                <p>100% colours, 0% regrets! A playful day filled with bright colours, laughter and a memory worth keeping.</p>
+            </div>
+        </div>
+
+        <!-- OTHER PERSONAL PHOTOS -->
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/myphoto.jpeg" alt="My profile photograph" data-caption="Simply Being Me">
+            </div>
+            <div class="gallery-caption">
+                <span>17 / ME</span>
+                <h3>Simply Being Me</h3>
+                <p>Embracing my own little journey, growing at my own pace and enjoying every chapter.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/photo4.jpeg" alt="A personal memory" data-caption="A Snapshot of Life">
+            </div>
+            <div class="gallery-caption">
+                <span>18 / MY LIFE</span>
+                <h3>A Snapshot of Life</h3>
+                <p>One photograph, one moment and a story that belongs to me.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/photo5.jpeg" alt="A personal memory" data-caption="The Days That Made Me">
+            </div>
+            <div class="gallery-caption">
+                <span>19 / LITTLE THINGS</span>
+                <h3>The Days That Made Me</h3>
+                <p>Every experience, big or small, has become a part of my story.</p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <div class="photo-wrap">
+                <img src="images/photo6.jpeg" alt="A personal memory" data-caption="A Memory to Keep">
+            </div>
+            <div class="gallery-caption">
+                <span>20 / FOREVER</span>
+                <h3>A Memory to Keep</h3>
+                <p>Some moments turn into memories, and some memories stay with us forever.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MEMORY SECTION -->
+    <div class="memory-section">
+        <span class="small-title">A NOTE TO MYSELF</span>
+
+        <h2>Collect Moments, Not Things</h2>
+
+        <p>
+            I hope to keep making memories, meeting wonderful
+            people and experiencing new adventures. No matter
+            how much time passes, these photographs will always
+            remind me of the little moments that made life special.
+        </p>
+    </div>
+
+    <!-- QUOTE -->
+    <div class="quote">
+        <p>
+            "Sometimes you will never know the value of a moment
+            until it becomes a memory."
+        </p>
+
+        <small>MY LITTLE WORLD</small>
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <div class="page-navigation">
+
+        <a href="interest.html" class="page-button">
+            <span class="previous-arrow">←</span>
+            Previous Page
+        </a>
+
+        <a href="contactme.html" class="page-button">
+            Next Page
+            <span class="next-arrow">→</span>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+
+    <span class="close" id="closeLightbox">&times;</span>
+
+    <img id="lightboxImage"
+         src=""
+         alt="Enlarged gallery photograph">
+
+    <p id="lightboxCaption"></p>
+
+</div>
+
+<!-- FOOTER -->
+<div class="copyright">
+
+    <p>
+        © 2026 Nur Qhadhija | Personal Website.
+        All Rights Reserved.
+    </p>
+
+    <p>Made with ♡</p>
+
+    <a href="https://www.instagram.com/qhar_d?cnvx=MWZlYzQ0aHc0N2htMg=="
+       target="_blank">
+        Instagram : @qhar_d
+    </a>
+
+    <br>
+
+    <a href="https://www.tiktok.com/@qhr_d?_r=1&_t=ZS-9Bdh5o3beza"
+       target="_blank">
+        TikTok : @qhr_d
+    </a>
+
+</div>
+
+<script>
+
+/* SCROLL REVEAL ANIMATION */
+
+var cards = document.querySelectorAll(".gallery-card");
+
+var observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+cards.forEach(function(card, index) {
+    card.style.animationDelay = (index % 3) * 0.12 + "s";
+    observer.observe(card);
+});
+
+
+/* IMAGE LIGHTBOX */
+
+var galleryImages = document.querySelectorAll(".gallery-card img");
+
+var lightbox = document.getElementById("lightbox");
+var lightboxImage = document.getElementById("lightboxImage");
+var lightboxCaption = document.getElementById("lightboxCaption");
+var closeLightbox = document.getElementById("closeLightbox");
+
+
+/* OPEN IMAGE */
+
+galleryImages.forEach(function(image) {
+
+    image.addEventListener("click", function() {
+
+        lightboxImage.src = this.src;
+
+        lightboxCaption.textContent =
+            this.getAttribute("data-caption");
+
+        lightbox.classList.add("show");
+
+    });
+
+});
+
+
+/* CLOSE BUTTON */
+
+closeLightbox.addEventListener("click", function() {
+    lightbox.classList.remove("show");
+});
+
+
+/* CLICK OUTSIDE IMAGE TO CLOSE */
+
+lightbox.addEventListener("click", function(event) {
+
+    if (event.target === lightbox) {
+        lightbox.classList.remove("show");
+    }
+
+});
+
+
+/* ESCAPE KEY TO CLOSE */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        lightbox.classList.remove("show");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
